@@ -1,4 +1,4 @@
-现在已经可以从最新的udk来编译 VariableRuntimeDxe.efi 并用于OpenCore了, 解决没有hardware/native nvram主板的一系列问题
+现在已经可以从最新的EDk2来编译 VariableRuntimeDxe.efi 并用于OpenCore了, 解决没有hardware/native nvram主板的一系列问题
 
 ```sh
 git clone https://github.com/acidanthera/audk UDK
