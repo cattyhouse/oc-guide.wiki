@@ -1,6 +1,8 @@
 # OpenCore ACPI Patch Count and Skip 举例
 
-> 这个功能可以达到 `Clover` 的 `Tgtbridge` 的效果, 甚至更好. 比如我想要把Wi1.Fi所在的 `RP12` 的 `PXSX` 改名为 `ARPT`
+> 这个功能可以达到 `Clover` 的 `Tgtbridge` 的效果, 甚至更好, 为什么呢? 这个例子里面Device PXSX有多个, Tgtbridge就无能为力. 
+
+> 比如我想要把Wi1.Fi所在的 `RP12` 的 `PXSX` 改名为 `ARPT`
 
 1. 用MaciASL打开系统的DSDT
 1. 搜索PXSX, 总计 549个结果, Holy Shit! 但是别慌
@@ -13,3 +15,8 @@
 1. 用PlistEdit Pro 或者 Xcode 打开 OpenCore 的 config.plist, 作如下填写
 
     ![skipcount](pic/skipcount.png)
+    - 列表上其他的条目的意思(通常不需要使用):
+        1. Limit, 这里填整数, 0 表示搜索整个表, 如果我为了提高效率, 可以做一些限制, 比如PXSX是4个bytes,为什么是4个, 因为每个英文字母是 1 byte, 这里有4个字母. 我上面的例子其实只需要搜索24个PXSX就够了, 那么就等于搜索96个bytes, 这里可以把limit设置为96
+        1. Mask 以及 ReplaceMask 是针对模糊搜索的, 举个简单的例子, 我要搜索的可能是PXSX, 也可能是PYSX, 并且把他们都替换成ARPT, 那么Find填 50 00 53 58, Mask填 FF00FFFF, 00表示匹配任意, FF表示精确匹配. 
+        1. OemTableId 通常是针对SSDT的, MaciASL打开SSDT在最上面的注释里面可以看到这个SSDT的id, 比如 `OEM Table ID     "SaSsdt "`
+        1. TableLength也可以用上面的app看得到 比如 ` Length           0x000031C6 (12742)`
