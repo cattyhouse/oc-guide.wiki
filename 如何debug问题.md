@@ -4,11 +4,14 @@
 
 ```bash
 sudo kextstat | grep -v com.apple
-# grep -v 表示排除, 此处排除了 macOS 自带的 kext, 所以可以看到第三方的kext, 这些kext有可能是从 Clover 的 Other 文件夹加载的, 也有可能是被安装到了 LE (/Library/Extensions/) 或者 SLE (/System/Library/Extensions/)
+# grep -v 表示排除, 此处排除了 macOS 自带的 kext, 所以可以看到第三方的kext
+# 这些kext有可能是从 Clover 的 Other 文件夹加载的
+# 也有可能是被安装到了 LE (/Library/Extensions/) 或者 SLE (/System/Library/Extensions/)
 # 此处也可以看到 kext 版本, 与 github 上的 [原作者的版本](https://github.com/acidanthera/bugtracker)做比较, 能知道是否有必要更新一下.
+# InfoPlist patch 的 kext 不会显示在这里, 比如 Hackintool 生成的 USBports.kext
 
 sudo kextcache -i /
-# 重建缓存, 如果输出是一行 kext id, 表示 LE SLE 没有第三方 kext
+# 重建缓存, 如果输出是一行 KernelCache ID, 表示 LE SLE 没有第三方 kext
 # 如果输出多行, 且有 Signature 未签名的提示, 说明 LE 或者 SLE 里面有第三方 kext, 或者 macOS 自带的 kext 被修改过.
 # 这样可以区分哪些 kext 是在 Clover 的 Other 文件夹, 哪些在 LE , SLE.
 # 如果 LE SLE Other 里面有同名的 kext, Other里面的 kext 默认不会加载, 所以建议所有第三方 kext 都放到 Other
